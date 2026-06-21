@@ -172,7 +172,7 @@ design</strong>. With rare exceptions (link-local, ULA, and special-purpose rang
 in <xref target="RFC6890"></xref>), <strong>IPv6 unicast addresses are designed to be globally
 unique and routable</strong>. Security boundaries are enforced by routing policy and
 firewall rules, not by assuming addresses are inherently non-routable.  We
-use two additional terms to distinguish addresses based on thes policies:</t>
+use two additional terms to distinguish addresses based on these policies:</t>
 <t><strong>Internal global unicast address</strong>: A globally routable IPv6 address used
 <strong>inside</strong> the data center.  These addresses are reachable according to
 routing and security policy, not because they are &quot;private.&quot;</t>

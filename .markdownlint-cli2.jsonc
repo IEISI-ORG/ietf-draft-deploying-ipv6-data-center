@@ -1,0 +1,40 @@
+// markdownlint-cli2 configuration, tuned for the mmark source of this draft.
+// The source is mmark (https://mmark.miek.nl/), not CommonMark, so several
+// default rules are disabled where they conflict with mmark conventions.
+// See README.md "Building" for those conventions.
+{
+  "config": {
+    "default": true,
+
+    // Line length: prose is hand-wrapped for readable diffs, not reflowed to a
+    // fixed column. Enforcing a length would fight the wrapping style.
+    "MD013": false,
+
+    // Duplicate headings are fine across different sections (e.g. several
+    // "Overview" subsections), just not under the same parent.
+    "MD024": { "siblings_only": true },
+
+    // Single H1: mmark uses many top-level "#" sections, not one document H1
+    // (the title lives in the %%% front matter).
+    "MD025": false,
+
+    // Inline HTML: the {backmatter} contains raw <reference> XML blocks that
+    // mmark passes through to xml2rfc.
+    "MD033": false,
+
+    // Bare URLs appear inside reference targets and citations.
+    "MD034": false,
+
+    // First line is the %%% TOML front matter block, not a heading.
+    "MD041": false
+  },
+  "globs": [
+    "draft-martin-deploying-ipv6-data-center.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "ignores": [
+    ".venv",
+    "node_modules"
+  ]
+}

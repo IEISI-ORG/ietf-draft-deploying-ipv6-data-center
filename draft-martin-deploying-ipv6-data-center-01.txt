@@ -355,7 +355,7 @@ Internet-Draft         deploying-ipv6-data-center              June 2026
    be globally unique and routable*. Security boundaries are enforced by
    routing policy and firewall rules, not by assuming addresses are
    inherently non-routable.  We use two additional terms to distinguish
-   addresses based on thes policies:
+   addresses based on these policies:
 
    *Internal global unicast address*: A globally routable IPv6 address
    used *inside* the data center.  These addresses are reachable

@@ -8,6 +8,9 @@ PYTHON := $(shell command -v python3.12 2>/dev/null || command -v python3 2>/dev
 
 MMARK := $(GOPATH)/bin/mmark
 XML2RFC := $(VENV)/bin/xml2rfc
+CODESPELL := $(VENV)/bin/codespell
+NPX := $(shell command -v npx 2>/dev/null)
+LYCHEE := $(shell command -v lychee 2>/dev/null)
 
 all: deps $(DRAFT).xml $(DRAFT).txt $(DRAFT).html
 
@@ -21,6 +24,9 @@ $(XML2RFC):
 	@test -n "$(PYTHON)" || { echo "Python 3 is not installed."; exit 1; }
 	$(PYTHON) -m venv $(VENV)
 	$(VENV)/bin/pip install --upgrade pip xml2rfc
+
+$(CODESPELL): $(XML2RFC)
+	$(VENV)/bin/pip install --upgrade codespell
 
 $(DRAFT).xml: $(SOURCE) $(MMARK) scripts/fix-mmark-xml.py
 	$(MMARK) $< > $@.tmp
@@ -40,10 +46,27 @@ lint: $(DRAFT).xml
 	}
 	idnits $<
 
+# Lint the Markdown source with markdownlint-cli2 (config: .markdownlint-cli2.jsonc).
+lint-md:
+	@test -n "$(NPX)" || { echo "npx not found. Install Node.js 20+: https://nodejs.org/"; exit 1; }
+	$(NPX) --yes markdownlint-cli2
+
+# Spell-check the source and docs with codespell (config: .codespellrc).
+lint-spell: $(CODESPELL)
+	$(CODESPELL) .
+
+# Check external links in the rendered draft and README (config: lychee.toml).
+lint-links: $(DRAFT).html
+	@test -n "$(LYCHEE)" || { echo "lychee not found. Install: https://github.com/lycheeverse/lychee#installation"; exit 1; }
+	$(LYCHEE) $(DRAFT).html README.md
+
+# Run every lint: idnits (XML nits), Markdown, spelling, and links.
+lint-all: lint lint-md lint-spell lint-links
+
 clean:
 	rm -f draft-martin-deploying-ipv6-data-center-*.xml draft-martin-deploying-ipv6-data-center-*.txt draft-martin-deploying-ipv6-data-center-*.html
 
 clean-all: clean
 	rm -rf $(VENV)
 
-.PHONY: all deps lint clean clean-all
+.PHONY: all deps lint lint-md lint-spell lint-links lint-all clean clean-all

@@ -12,8 +12,8 @@ Based on the changed files, update docs only when the change warrants it
 
 ## 3. update CHANGELOG
 
-- we want to keep track of all siginificant content changes in draft-martin-deploying-ipv6-data-center.md
-- we do not care much about formating changes unless they are significant
+- we want to keep track of all significant content changes in draft-martin-deploying-ipv6-data-center.md
+- we do not care much about formatting changes unless they are significant
 
 ## 3. Commit and push
 

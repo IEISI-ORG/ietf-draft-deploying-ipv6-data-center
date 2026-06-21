@@ -1,0 +1,32 @@
+# lychee link-checker configuration.
+# https://github.com/lycheeverse/lychee
+#
+# `make lint-links` runs lychee against the generated HTML (where mmark
+# <reference target="..."> blocks have been rendered into real <a href> links)
+# plus README.md, so external references are actually validated.
+
+# Statuses treated as success. 2xx plus codes that commonly come from bot
+# protection or rate limiting on vendor/government sites cited by the draft.
+accept = ["200..=299", "403", "429"]
+
+# Retry transient failures before reporting a broken link.
+max_retries = 3
+retry_wait_time = 2
+timeout = 30
+
+# Don't follow into private/local addresses.
+exclude_all_private = true
+
+# Placeholders and addresses that are intentionally non-resolvable, plus the
+# local stylesheet xml2rfc references in the HTML but does not bundle.
+exclude = [
+  "^mailto:",
+  "example\\.com",
+  "example\\.net",
+  "example\\.org",
+  "2001:db8",
+  "rfc-local\\.css",
+]
+
+# Ignore generated outputs and tooling dirs if lychee is pointed at a directory.
+exclude_path = [".venv", "node_modules", ".git"]

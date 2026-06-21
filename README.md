@@ -17,8 +17,11 @@ committing the outputs; when in doubt, build from the `.md` file.
 Install the toolchain (or let `make` bootstrap mmark and xml2rfc automatically):
 
 - [Go](https://go.dev/dl/) — for mmark
-- Python 3.10+ — for xml2rfc (a project `.venv` is created on first build)
-- [idnits](https://github.com/ietf-tools/idnits) (Node.js 20+, optional for lint): `npm install -g @ietf-tools/idnits`
+- Python 3.10+ — for xml2rfc and codespell (a project `.venv` is created on first build)
+- Node.js 20+ — for [idnits](https://github.com/ietf-tools/idnits) and
+  [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2)
+  (`npm install -g @ietf-tools/idnits`; `markdownlint-cli2` runs via `npx`)
+- [lychee](https://github.com/lycheeverse/lychee) — optional, for link checking
 
 Then build from the repository root:
 
@@ -27,6 +30,33 @@ make          # install missing tools, then generate XML, text, and HTML
 make lint     # run idnits on the generated XML
 make clean    # remove generated outputs
 make clean-all # also remove the local .venv
+```
+
+## Linting
+
+Several linters check the source and the rendered draft. They run in CI on every
+push and pull request, and can be run locally:
+
+```sh
+make lint        # idnits — IETF nits on the generated XML
+make lint-md     # markdownlint-cli2 — Markdown source (config: .markdownlint-cli2.jsonc)
+make lint-spell  # codespell — spelling in source and docs (config: .codespellrc)
+make lint-links  # lychee — external links in the rendered HTML (config: lychee.toml)
+make lint-all    # all of the above
+```
+
+The Markdown linter is tuned for mmark, not CommonMark, so several CommonMark
+rules are disabled (see `.markdownlint-cli2.jsonc`). The link checker runs against
+the generated HTML because reference URLs live in `<reference target="...">`
+blocks that only become real links after the build.
+
+Optionally, install [pre-commit](https://pre-commit.com/) to run the fast checks
+(whitespace, Markdown, spelling) on every commit:
+
+```sh
+pip install pre-commit
+pre-commit install          # enable the git hook
+pre-commit run --all-files  # run once over the whole repo
 ```
 
 Before submitting, run `make` and commit the updated `.xml`, `.txt`, and `.html`

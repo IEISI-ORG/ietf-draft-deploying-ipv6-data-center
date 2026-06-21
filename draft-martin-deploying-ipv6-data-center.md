@@ -182,7 +182,7 @@ design**. With rare exceptions (link-local, ULA, and special-purpose ranges
 in [@!RFC6890]), **IPv6 unicast addresses are designed to be globally
 unique and routable**. Security boundaries are enforced by routing policy and
 firewall rules, not by assuming addresses are inherently non-routable.  We
-use two additional terms to distinguish addresses based on thes policies:
+use two additional terms to distinguish addresses based on these policies:
 
 **Internal global unicast address**: A globally routable IPv6 address used
 **inside** the data center.  These addresses are reachable according to
@@ -757,7 +757,7 @@ enterprise policy. For why reverse zones matter during incidents, see
 ## DHCPv6 Suitability Considerations
 
 DHCPv4 is extremely common in IPv4 deployments, as it is best mechanism
-to automatically provide network information (such as IP address, 
+to automatically provide network information (such as IP address,
 router, netmask, recursive DNS resolvers) to nodes.  This, combined
 with a desire to have centralized logging of assigned addresses, leads
 to a desire for DHCPv6 in new IPv6 deployments.  However, IPv6 includes

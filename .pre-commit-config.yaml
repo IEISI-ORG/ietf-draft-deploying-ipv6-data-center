@@ -1,0 +1,27 @@
+# Pre-commit hooks for fast, deterministic source checks.
+# Install once with: pip install pre-commit && pre-commit install
+# Run on demand with: pre-commit run --all-files
+#
+# Link checking (lychee) is intentionally NOT a commit hook: it is slow and
+# network-dependent. Run it via `make lint-links` or in CI instead.
+#
+# Pin revs with: pre-commit autoupdate
+exclude: '\.(xml|txt|html)$'
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.22.1
+    hooks:
+      - id: markdownlint-cli2
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.2
+    hooks:
+      - id: codespell

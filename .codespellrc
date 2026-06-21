@@ -1,0 +1,8 @@
+[codespell]
+# Only the Markdown source and repo docs are spell-checked; generated outputs
+# (.xml/.txt/.html) and tool dirs are skipped.
+skip = .git,.venv,.claude,node_modules,*.xml,*.txt,*.html
+# Networking/IETF terms that look like typos but are correct.
+# "nd" = Neighbor Discovery (IPv6). Keep lowercase, comma-separated.
+ignore-words-list = nd
+check-hidden = true

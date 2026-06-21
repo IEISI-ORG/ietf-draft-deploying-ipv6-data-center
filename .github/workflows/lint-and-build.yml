@@ -21,14 +21,29 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install idnits
-        run: npm install -g @ietf-tools/idnits
+      - name: Install idnits and markdownlint-cli2
+        run: npm install -g @ietf-tools/idnits markdownlint-cli2
+
+      - name: Install lychee
+        uses: taiki-e/install-action@v2
+        with:
+          tool: lychee
 
       - name: Build
         run: make all
 
-      - name: Lint
+      - name: Lint XML (idnits)
         run: make lint
+
+      - name: Lint Markdown
+        run: make lint-md
+
+      - name: Lint spelling
+        run: make lint-spell
+
+      - name: Check links
+        run: make lint-links
+        continue-on-error: true
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
